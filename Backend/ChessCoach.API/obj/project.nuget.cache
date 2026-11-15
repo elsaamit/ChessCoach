@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "dgSpecHash": "2PHpOrI3cqA=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\allis\\Desktop\\ChessAnalysis\\Backend\\ChessCoach.API\\ChessCoach.API.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\allis\\.nuget\\packages\\ardalis.smartenum\\2.0.1\\ardalis.smartenum.2.0.1.nupkg.sha512",
+    "C:\\Users\\allis\\.nuget\\packages\\gera.chess\\1.2.0\\gera.chess.1.2.0.nupkg.sha512",
+    "C:\\Users\\allis\\.nuget\\packages\\microsoft.aspnetcore.openapi\\11.0.0\\microsoft.aspnetcore.openapi.11.0.0.nupkg.sha512",
+    "C:\\Users\\allis\\.nuget\\packages\\microsoft.openapi\\3.11.0\\microsoft.openapi.3.11.0.nupkg.sha512"
+  ],
+  "logs": []
+}

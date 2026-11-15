@@ -1,0 +1,10 @@
+namespace ChessCoach.API.Models;
+
+//current board position; move number, the actual move made, FEN of current board, player active
+public class Position
+{
+    public int MoveNumber {get; set;}
+    public string Move {get; set;}
+    public string Fen {get; set;}
+    public string Player {get; set;}
+}

@@ -1,0 +1,11 @@
+@ChessCoach.API_HostAddress = http://localhost:5053
+
+GET {{ChessCoach.API_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{ChessCoach.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
