@@ -2,7 +2,7 @@ public class StockfishService
 {
     private readonly stockfishPath = "C:\Users\allis\Desktop\ChessAnalysis\External\stockfish.exe"
 
-    public async Task<StockfishResult> Analyze(string fen, int depth = 10)
+    public async Task<StockfishResult> Analyze(string fen, int depth = 5s)
     {
         var startInfo = newProcessStartInfo{
             FileName = stockfishPath,
@@ -23,7 +23,7 @@ public class StockfishService
 
         await input.WriteLineAsync($"position fen {fen}");
         await input.WriteLineAsync($"go depth {depth}");
-        
+
 
     }
 
