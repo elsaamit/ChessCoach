@@ -92,3 +92,4 @@ C:\Users\allis\Desktop\ChessAnalysis\Backend\ChessCoach.API\obj\Debug\net11.0\sw
 C:\Users\allis\Desktop\ChessAnalysis\Backend\ChessCoach.API\obj\Debug\net11.0\ChessCoa.A14E93A9.Up2Date
 C:\Users\allis\Desktop\ChessAnalysis\Backend\ChessCoach.API\obj\Debug\net11.0\ChessCoach.API.genruntimeconfig.cache
 C:\Users\allis\Desktop\ChessAnalysis\Backend\ChessCoach.API\obj\Debug\net11.0\ref\ChessCoach.API.dll
+C:\Users\allis\Desktop\ChessAnalysis\backend\chesscoach.api\obj\Debug\net11.0\ChessCoach.API.sourcelink.json

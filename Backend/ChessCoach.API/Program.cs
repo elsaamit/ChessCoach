@@ -1,6 +1,7 @@
 using Chess;
+using ChessCoach.API.Services;
 
-string pgn = """
+string testPgn = """
 [Event "Casual Game"]
 [White "Alice"]
 [Black "Bob"]
@@ -11,11 +12,6 @@ string pgn = """
 3. Bb5 a6
 """;
 
-ChessBoard board = ChessBoard.LoadFromPgn(pgn);
-Console.WriteLine("final position fen");
-Console.WriteLine(board.ToFen());
+ParseService p = new ParseService();
 
-for(int i = 0; i < board.ExecutedMoves.Count; i++){
-    board.Previous();
-    Console.WriteLine(board.ToFen());
-}
+p.Parse(testPgn);
