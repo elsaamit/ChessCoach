@@ -1,0 +1,11 @@
+namespace ChessCoach.API.Models;
+
+public class MoveModel
+{
+    public string Player { get; set; } = "";
+    public string Move { get; set; } = "";
+    public double EvaluationBefore { get; set; }
+    public double EvaluationAfter { get; set; }
+    public double EvaluationChange { get; set; }
+    public string Classification { get; set; } = "";
+}
