@@ -4,7 +4,7 @@ using ChessCoach.API.Models;
 namespace ChessCoach.API.Services;
 public class ParseService
 {
-    public List<PositionModel> Parse(string pgn)
+    public PositionModel[] Parse(string pgn)
     {
 
         ChessBoard board = ChessBoard.LoadFromPgn(pgn);
@@ -34,6 +34,6 @@ public class ParseService
             moveNum++;
         }
         
-        return positions;
+        return positions.ToArray();
     }
 }

@@ -1,5 +1,6 @@
 using Chess;
 using ChessCoach.API.Services;
+using ChessCoach.API.Models;
 
 string testPgn = """
 [Event "Casual Game"]
@@ -14,4 +15,15 @@ string testPgn = """
 
 ParseService p = new ParseService();
 
-p.Parse(testPgn);
+var positions = p.Parse(testPgn);
+
+StockfishService stockfish = new StockfishService();
+
+var result = await stockfish.AnalyzeGame(positions.ToArray(), 15);
+
+foreach(PositionModel r in result){
+    Console.WriteLine($"Best Move: {r.Result.BestMove}");
+    Console.WriteLine($"Score: {r.Result.ScoreType} {r.Result.Score}");
+    Console.WriteLine($"Depth: {r.Result.Depth}");
+    Console.WriteLine($"PV: {r.Result.PrincipalVariation}");
+}
