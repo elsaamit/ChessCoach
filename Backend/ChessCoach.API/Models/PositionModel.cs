@@ -16,4 +16,5 @@ public class PositionModel
         Depth = 0,
         PrincipalVariation = ""
     };
+    public double BestMoveScore {get; set;}
 }

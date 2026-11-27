@@ -5,7 +5,6 @@ namespace ChessCoach.API.Services;
 
 public class StockfishService 
 {
-
     private readonly string stockfishPath = "C:/Users/allis/Desktop/ChessAnalysis/External/Stockfish.exe";
 
     public async Task<PositionModel[]> AnalyzeGame(PositionModel[] positions, int depth)
@@ -37,6 +36,12 @@ public class StockfishService
             pos.Result = posStockfishResult;
         }
 
+        //get best move
+        for(int i = 1; i < positions.Length; i++){
+            var bestStockfishResult = await AnalyzeBestMove(input, output, positions[i-1].Fen, positions[i-1].Result.BestMove, depth); //have to consider the move of the active player, not opponent, so going back one move
+            positions[i].BestMoveScore = bestStockfishResult.Score;
+        }
+
         //quit when done with full game
         await input.WriteLineAsync("quit");
         await process.WaitForExitAsync();
@@ -44,7 +49,7 @@ public class StockfishService
         return positions;
     }
 
-    private StockfishResultModel ParseResult(string fen, string bestMove, string infoLine)
+    private StockfishResultModel ParseResult(string fen, string bestMove, string infoLine, string player)
     {
         var result = new StockfishResultModel
         {
@@ -78,7 +83,6 @@ public class StockfishService
         }
 
             //score is reported from the player's perspective; normalize to white for comparison
-            string player = fen.Split(' ')[1];
             if(player == "b"){
                 result.Score *= -1;
             }
@@ -131,7 +135,44 @@ public class StockfishService
             throw new Exception("Invalid analysis from Stockfish");
         }
 
-        return ParseResult(fen, bestMove, infoLine);
+        string player = fen.Split(' ')[1];
+
+        return ParseResult(fen, bestMove, infoLine, player);
+    }
+
+    public async Task<StockfishResultModel> AnalyzeBestMove(StreamWriter input, StreamReader output, string fen, string best, int depth)
+    {
+        await input.WriteLineAsync($"position fen {fen} moves {best}");
+        await input.WriteLineAsync($"go depth {depth}");
+
+        string? infoLine = null;
+        string? bestMove = null;
+        string? line;
+
+        while((line = await output.ReadLineAsync()) != null)
+        {
+            if(line.StartsWith("info") && line.Contains(" score "))
+            {
+                infoLine = line;
+            }
+
+            if(line.StartsWith("bestmove"))
+            {
+                bestMove = line.Split(' ')[1];
+                break;
+            }
+        }
+
+
+        if(infoLine == null || bestMove == null)
+        {
+            throw new Exception("Invalid analysis from Stockfish");
+        }
+
+        //toggle because looking at previous fen, not current
+        string player = fen.Split(' ')[1] == "b" ? "w" : "b";
+
+        return ParseResult(fen, bestMove, infoLine, player);
     }
 
 }

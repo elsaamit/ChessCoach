@@ -8,4 +8,5 @@ public class MoveModel
     public double EvaluationAfter { get; set; }
     public double EvaluationChange { get; set; }
     public string Classification { get; set; } = "";
+    public double ActualVsBestEvaluation {get; set; }
 }

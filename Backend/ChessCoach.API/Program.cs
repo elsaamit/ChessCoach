@@ -19,11 +19,21 @@ var positions = p.Parse(testPgn);
 
 StockfishService stockfish = new StockfishService();
 
-var result = await stockfish.AnalyzeGame(positions.ToArray(), 15);
+var result = await stockfish.AnalyzeGame(positions, 15);
 
 foreach(PositionModel r in result){
     Console.WriteLine($"Best Move: {r.Result.BestMove}");
     Console.WriteLine($"Score: {r.Result.ScoreType} {r.Result.Score}");
     Console.WriteLine($"Depth: {r.Result.Depth}");
     Console.WriteLine($"PV: {r.Result.PrincipalVariation}");
+}
+
+var gameService = new GameAnalysisService();
+var moves = gameService.CalculateEvaluationChange(positions);
+
+for(int i = 1; i < moves.Length; i ++){
+Console.WriteLine($"Player: {moves[i].Player}");
+Console.WriteLine($"Actual: {moves[i].EvaluationAfter}");
+Console.WriteLine($"Best move score: {positions[i].BestMoveScore}");
+Console.WriteLine($"Difference: {moves[i].ActualVsBestEvaluation}");
 }
