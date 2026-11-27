@@ -1,3 +1,5 @@
+namespace ChessCoach.API.Models;
+
 public class MaterialModel
 {
     public int WhiteMaterial { get; set; }

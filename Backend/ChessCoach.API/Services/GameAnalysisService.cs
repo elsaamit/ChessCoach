@@ -151,7 +151,7 @@ public class GameAnalysisService : IGameAnalysisService
             return _parseService.DeterminePieceType(piece);
         }
 
-        public async Task<List<MoveModel>> FindAllBlunders(PositionModel[] positions, int depth)
+        private async Task<List<MoveModel>> FindAllBlunders(PositionModel[] positions, int depth)
         {
             await _stockfishService.AnalyzeGame(positions, depth);
             var moves = CalculateEvaluationChange(positions);
@@ -159,7 +159,7 @@ public class GameAnalysisService : IGameAnalysisService
             return blunders;
         }
 
-        public List<MoveModel> FindCapturedPieceBlunders(List<MoveModel> blunders)
+        private List<MoveModel> FindCapturedPieceBlunders(List<MoveModel> blunders)
         {
             var captureBlunders = new List<MoveModel>();
             foreach(var blunder in blunders)
@@ -176,7 +176,7 @@ public class GameAnalysisService : IGameAnalysisService
             return captureBlunders;
         }
 
-        public List<MoveModel> FindMissedCaptureBlunders(List<MoveModel> blunders)
+        private List<MoveModel> FindMissedCaptureBlunders(List<MoveModel> blunders)
         {
             var missBlunders = new List<MoveModel>();
             foreach(var blunder in blunders)
@@ -189,7 +189,7 @@ public class GameAnalysisService : IGameAnalysisService
             return missBlunders;
         }
 
-        public List<MoveModel> FindTacticalBlunders(List<MoveModel> blunders, List<MoveModel> captured, List<MoveModel> missedMaterial)
+        private List<MoveModel> FindTacticalBlunders(List<MoveModel> blunders, List<MoveModel> captured, List<MoveModel> missedMaterial)
         {
             var tacticalBlunders = new List<MoveModel>();
 
@@ -202,6 +202,26 @@ public class GameAnalysisService : IGameAnalysisService
             }
 
             return tacticalBlunders;
+        }
+
+        public async Task<AnalysisModel> Analyze(string pgn, int depth)
+        {
+            var positions = _parseService.Parse(pgn);
+            await _stockfishService.AnalyzeGame(positions, depth);
+            var moves = CalculateEvaluationChange(positions);
+            var blunders = GetBlunderList(moves);
+            var capturedPieceBlunders = FindCapturedPieceBlunders(blunders);
+            var missedCaptureBlunders = FindMissedCaptureBlunders(blunders);
+            var tacticalBlunders = FindTacticalBlunders(blunders, capturedPieceBlunders, missedCaptureBlunders);
+
+            var analysisModel = new AnalysisModel();
+
+            analysisModel.Blunders = blunders;
+            analysisModel.CapturedPieceBlunders = capturedPieceBlunders;
+            analysisModel.MissedCaptureBlunders = missedCaptureBlunders;
+            analysisModel.TacticalBlunders = tacticalBlunders;
+            
+            return analysisModel;
         }
 
 }
