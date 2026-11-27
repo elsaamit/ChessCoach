@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ChessCoach.API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+064b294df3887636925fd6b2f5ea134ad3816185")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4d5636e2835a7cd788ebc69ac4aa7bcf9c0c44b0")]
 [assembly: System.Reflection.AssemblyProductAttribute("ChessCoach.API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ChessCoach.API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

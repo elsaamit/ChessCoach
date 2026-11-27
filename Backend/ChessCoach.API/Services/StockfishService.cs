@@ -54,7 +54,7 @@ public class StockfishService
         var result = new StockfishResultModel
         {
             Fen = fen,
-            BestMove = bestMove
+            BestMove = bestMove //in UCI notation
         };
 
         //break response into parts returned: depth analyzed, score/eval, principle variation
