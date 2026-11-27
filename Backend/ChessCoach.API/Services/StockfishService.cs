@@ -1,9 +1,10 @@
 using System.Diagnostics;
 using ChessCoach.API.Models;
+using ChessCoach.API.Contracts;
 
 namespace ChessCoach.API.Services;
 
-public class StockfishService 
+public class StockfishService : IStockfishService
 {
     private readonly string stockfishPath = "C:/Users/allis/Desktop/ChessAnalysis/External/Stockfish.exe";
 

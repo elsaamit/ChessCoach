@@ -1,17 +1,21 @@
 using ChessCoach.API.Models;
+using ChessCoach.API.Contracts;
 
 namespace ChessCoach.API.Services;
 
-public class GameAnalysisService
+public class GameAnalysisService : IGameAnalysisService
 {
-    private readonly ParseService _parseService;
+    private readonly IParseService _parseService;
+    private readonly IStockfishService _stockfishService;
 
-    public GameAnalysisService() 
+    public GameAnalysisService(IStockfishService stockfishService, IParseService parseService) 
     {
-        _parseService = new ParseService();
+        _stockfishService = stockfishService;
+        _parseService = parseService;
     }
+
         //get swing in evaluation score for each move
-        public MoveModel[] CalculateEvaluationChange(PositionModel[] positions)
+        private MoveModel[] CalculateEvaluationChange(PositionModel[] positions)
         {
             var moves = new MoveModel[positions.Length];
 
@@ -44,30 +48,30 @@ public class GameAnalysisService
 
         private string ClassifyMove(double change)
         {
-            if(change <= -20 && change > -50) {
+            if(change <= -50 && change > -100) {
                 return "inaccuracy";
-            } else if(change <= -50 && change > -100){
+            } else if(change <= -100 && change > -300){
                 return "mistake";
-            } else if (change <= -100){
+            } else if (change <= -300){
                 return "blunder";
             } else {
                 return "good";
             }
         }
 
-        public List<MoveModel> FindBlunders(MoveModel[] moves)
+        private List<MoveModel> GetBlunderList(MoveModel[] moves)
         {
             var blunders = new List<MoveModel>();
             for(int i = 1; i < moves.Length; i++) //first move always saved as 0 due to referencing
             {
-                if(moves[i].ActualVsBestEvaluation < -100){
+                if(moves[i].ActualVsBestEvaluation < -300 || moves[i].Classification == "blunder"){
                     blunders.Add(moves[i]);
                 }
             }
             return blunders;
         }
 
-        public MaterialModel CalculateMaterial(string fen)
+        private MaterialModel CalculateMaterial(string fen)
         {
             var pieceValues = new Dictionary<char, int>
             {
@@ -126,7 +130,7 @@ public class GameAnalysisService
             };
         }
 
-        public char DeterminePieceCaptured(Dictionary<char, int> whiteMaterialBefore, Dictionary<char, int> blackMaterialBefore, Dictionary<char, int> whiteMaterialAfter, Dictionary<char, int> blackMaterialAfter)
+        private char DeterminePieceCaptured(Dictionary<char, int> whiteMaterialBefore, Dictionary<char, int> blackMaterialBefore, Dictionary<char, int> whiteMaterialAfter, Dictionary<char, int> blackMaterialAfter)
         {
             foreach(char p in whiteMaterialBefore.Keys){
                 if(whiteMaterialBefore[p] > whiteMaterialAfter[p]){
@@ -138,8 +142,24 @@ public class GameAnalysisService
             }
             return '0';
         }
-    
-        public List<MoveModel> FindPieceLoss(List<MoveModel> blunders)
+
+        private string GetCapturedPiece(string fen, string san)
+        {
+            string dest = san.Split('x')[1].TrimEnd('+', '#'); //just want to get square
+            dest = dest.Substring(dest.Length-2);
+            char piece = _parseService.GetPieceAtSquare(fen, dest);
+            return _parseService.DeterminePieceType(piece);
+        }
+
+        public async Task<List<MoveModel>> FindAllBlunders(PositionModel[] positions, int depth)
+        {
+            await _stockfishService.AnalyzeGame(positions, depth);
+            var moves = CalculateEvaluationChange(positions);
+            var blunders = GetBlunderList(moves);
+            return blunders;
+        }
+
+        public List<MoveModel> FindCapturedPieceBlunders(List<MoveModel> blunders)
         {
             var captureBlunders = new List<MoveModel>();
             foreach(var blunder in blunders)
@@ -155,5 +175,34 @@ public class GameAnalysisService
 
             return captureBlunders;
         }
+
+        public List<MoveModel> FindMissedCaptureBlunders(List<MoveModel> blunders)
+        {
+            var missBlunders = new List<MoveModel>();
+            foreach(var blunder in blunders)
+            {
+                if(blunder.BestMove.Contains("x")){
+                    blunder.MissedPiece = GetCapturedPiece(blunder.FenBefore, blunder.BestMove);
+                    missBlunders.Add(blunder);
+                }
+            }
+            return missBlunders;
+        }
+
+        public List<MoveModel> FindTacticalBlunders(List<MoveModel> blunders, List<MoveModel> captured, List<MoveModel> missedMaterial)
+        {
+            var tacticalBlunders = new List<MoveModel>();
+
+            //if it's not a loss of material/loss of capture, catchall "tactical error"
+            foreach(var blunder in blunders)
+            {
+                if(!captured.Contains(blunder) && !missedMaterial.Contains(blunder)){
+                    tacticalBlunders.Add(blunder);
+                }
+            }
+
+            return tacticalBlunders;
+        }
+
 }
 

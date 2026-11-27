@@ -1,8 +1,10 @@
 using Chess;
 using ChessCoach.API.Models;
+using ChessCoach.API.Contracts;
+
 
 namespace ChessCoach.API.Services;
-public class ParseService
+public class ParseService : IParseService
 {
     public PositionModel[] Parse(string pgn)
     {
@@ -50,29 +52,47 @@ public class ParseService
 
     public string DeterminePieceType(char p)
     {
-        switch(p)
+        switch(char.ToLower(p))
         {
             case 'p':
                 return "Pawn";
-                break;
             case 'n':
                 return "Knight";
-                break;
             case 'b':
                 return "Bishop";
-                break;
             case 'r':
                 return "Rook";
-                break;
             case 'q':
                 return "Queen";
-                break;
             case 'k':
                 return "King";
-                break;
         }
-        
+
         return "";
+    }
+
+    public char GetPieceAtSquare(string fen, string square)
+    {
+        string board = fen.Split(' ')[0];
+        string[] ranks = board.Split('/');
+
+        //position from square in rank/file
+        int file = square[0] - 'a'; //convert to integer from char ascii
+        int rank = 8 - int.Parse(square[1].ToString());
+
+        int currentFile = 0;
+
+        foreach (char c in ranks[rank])
+        {
+            if (char.IsDigit(c)) {
+                currentFile += int.Parse(c.ToString());
+            } else {
+                if (currentFile == file) return c;
+                currentFile++;
+            }
+        }
+
+        return '0';
     }
 
 }

@@ -1,0 +1,21 @@
+namespace ChessCoach.API.Controllers;
+
+[API Controller]
+[Route("api/ChessController")]
+
+public class ChessController: ControllerBase
+{
+    private ParseService parseService = new ParseService();
+    private StockfishService stockfishService = new StockfishService();
+    private GameAnalysisService gameAnalysisService = new GameAnalysisService();
+
+    [HttpPost]
+    [Route("ParsePgn")]
+    public IActionResult ParsePgn(string pgn)
+    {
+        return Ok(parseService.ParsePgn(pgn));
+    }
+    
+    [HttpPost]
+    [Route("StockfishEvaluation")]
+}

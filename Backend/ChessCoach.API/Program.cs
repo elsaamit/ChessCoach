@@ -43,19 +43,21 @@ Qd1+ Ka2 52. Ra7+ Kxb2 53. Rhb7+ Kc3 54. Qb3+ Kd4 55. Rb4+ Kc5 56. Qc4+ Kd6 57.
 Ra6+ Kd7 58. Rb7+ Kd8 59. Qc7+ Ke8 60. Rb8# 1-0
 """;
 
-ParseService p = new ParseService();
+ParseService ps = new ParseService();
+StockfishService sfs = new StockfishService();
+GameAnalysisService gs = new GameAnalysisService(sfs, ps);
 
-var positions = p.Parse(testPgn);
-
-StockfishService stockfish = new StockfishService();
-
-var result = await stockfish.AnalyzeGame(positions, 15);
-
-var gameService = new GameAnalysisService();
-var moves = gameService.CalculateEvaluationChange(positions);
-var blunders = gameService.FindBlunders(moves);
-var captured = gameService.FindPieceLoss(blunders);
+var positions = ps.Parse(testPgn);
+var blunders = await gs.FindAllBlunders(positions, 10);
+var captured = gs.FindCapturedPieceBlunders(blunders);
+var missed = gs.FindMissedCaptureBlunders(blunders);
+var tactical = gs.FindTacticalBlunders(blunders, captured, missed);
 foreach(var c in captured){
-    Console.WriteLine(c.CapturedPiece);
+    Console.WriteLine($"{c.Player} {c.CapturedPiece} was captured");
 }
-
+foreach(var m in missed){
+    Console.WriteLine($"{m.Player} missed capturing a {m.MissedPiece}");
+}
+foreach(var t in tactical){
+    Console.WriteLine($"{t.Player} made a tactical error");
+}
