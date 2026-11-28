@@ -15,4 +15,6 @@ public class MoveModel
     public string FenAfter {get; set;} = "";
     public string CapturedPiece {get; set;} = "";
     public string MissedPiece {get; set;} = "";
+    public int MoveNumber {get; set;}
+    public string BlunderType {get; set;} = "";
 }

@@ -14,11 +14,6 @@ public class ChessController: ControllerBase
     {
         _gameAnalysisService = gameAnalysisService;
     }
-[HttpGet("test")]
-public IActionResult Test()
-{
-    return Ok("ChessController is working!");
-}
 
     [HttpPost]
     [Route("analyze")]

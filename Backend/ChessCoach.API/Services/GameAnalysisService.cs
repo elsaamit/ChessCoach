@@ -30,6 +30,7 @@ public class GameAnalysisService : IGameAnalysisService
                 move.EvaluationAfter = positions[i].Result.Score;
                 move.FenBefore = positions[i-1].Fen;
                 move.FenAfter = positions[i].Fen;
+                move.MoveNumber = positions[i].MoveNumber;
 
                 move.EvaluationChange = move.Player == "White" ? move.EvaluationAfter-move.EvaluationBefore : move.EvaluationBefore-move.EvaluationAfter;
                 move.Classification = ClassifyMove(move.EvaluationChange);
@@ -169,6 +170,7 @@ public class GameAnalysisService : IGameAnalysisService
                 char result = DeterminePieceCaptured(before.WhitePieces, before.BlackPieces, after.WhitePieces, after.BlackPieces);
                 if(result != '0'){
                     blunder.CapturedPiece = _parseService.DeterminePieceType(result);
+                    blunder.BlunderType = "Captured Piece";
                     captureBlunders.Add(blunder);
                 }   
             }
@@ -183,6 +185,7 @@ public class GameAnalysisService : IGameAnalysisService
             {
                 if(blunder.BestMove.Contains("x")){
                     blunder.MissedPiece = GetCapturedPiece(blunder.FenBefore, blunder.BestMove);
+                    blunder.BlunderType = "Missed Capture";
                     missBlunders.Add(blunder);
                 }
             }
@@ -198,6 +201,7 @@ public class GameAnalysisService : IGameAnalysisService
             {
                 if(!captured.Contains(blunder) && !missedMaterial.Contains(blunder)){
                     tacticalBlunders.Add(blunder);
+                    blunder.BlunderType = "Tactical";
                 }
             }
 
