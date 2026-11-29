@@ -1,5 +1,6 @@
 using ChessCoach.API.Models;
 using ChessCoach.API.Contracts;
+using Chess;
 
 namespace ChessCoach.API.Services;
 
@@ -226,6 +227,11 @@ public class GameAnalysisService : IGameAnalysisService
             analysisModel.TacticalBlunders = tacticalBlunders;
             
             return analysisModel;
+        }
+
+        public string DisplayBoard(string fen){
+            var board = ChessBoard.LoadFromFen(fen);
+            return board.ToAscii();
         }
 
 }

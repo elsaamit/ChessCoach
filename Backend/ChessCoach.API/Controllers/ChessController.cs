@@ -33,5 +33,10 @@ public class ChessController: ControllerBase
        return Ok(result);
     }
     
+    [HttpGet]
+    [Route("display")]
+    public IActionResult Display([FromQuery] string fen){
+        return Ok(_gameAnalysisService.DisplayBoard(fen));
+    }
 
 }
