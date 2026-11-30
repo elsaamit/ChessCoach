@@ -61,6 +61,7 @@
                                 <th>Blunder Type</th>
                                 <th>Piece Involved</th>
                                 <th>Move</th>
+                                <th>Best Move</th>
                             </tr>
                         </thead>
 
@@ -79,6 +80,7 @@
                                     <span v-else><img :src="getPieceIcon('Board')"/></span>
                                     </td>
                                 <td class="played-move">{{ blunder.move }}</td>
+                                <td class="played-move">{{ blunder.bestMove }}</td>
                             </tr>
                         </tbody>
                     </table>
