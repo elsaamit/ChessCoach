@@ -165,7 +165,7 @@ export default
             this.inputError = ''
 
             try {
-            const response = await axios.post('http://127.0.0.1:5053/api/Chess/analyze?depth=2', formData)
+            const response = await axios.post('http://127.0.0.1:5053/api/Chess/analyze?depth=5', formData)
 
             this.analysis = response.data
             this.capturedPieceBlunders = response.data.capturedPieceBlunders
