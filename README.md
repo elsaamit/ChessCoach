@@ -4,6 +4,10 @@
 
 ChessCoach is a full-stack web application designed to help chess players analyze their games, evaluate board positions, and explore engine-recommended moves. The application integrates a Vue.js frontend with an ASP.NET Core Web API backend and the Stockfish chess engine to provide position-by-position game analysis.
 
+## Application Screenshots
+<img width="1461" height="912" alt="image" src="https://github.com/user-attachments/assets/06b108e7-df42-493a-afbb-22787ba85998" />
+<img width="962" height="496" alt="image" src="https://github.com/user-attachments/assets/1dc44b23-fc15-406c-85e6-6662b94e0c26" />
+
 ## Features
 
 - **Blunder Analysis:** Analyze the biggest mistakes in a game using the Stockfish chess engine.
