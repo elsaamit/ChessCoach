@@ -6,7 +6,14 @@ namespace ChessCoach.API.Services;
 
 public class StockfishService : IStockfishService
 {
-    private readonly string stockfishPath = "C:/Users/allis/Desktop/ChessAnalysis/External/Stockfish.exe";
+    private readonly string stockfishPath;
+
+    public StockfishService(IConfiguration configuration)
+    {
+    stockfishPath = configuration["Stockfish:ExecutablePath"]
+        ?? throw new InvalidOperationException(
+            "Stockfish executable path is not configured.");
+    }
 
     public async Task<PositionModel[]> AnalyzeGame(PositionModel[] positions, int depth)
     {
