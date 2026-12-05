@@ -120,3 +120,4 @@ The application exposes REST API endpoints through its ASP.NET Core controllers.
 
 - Add board GUI.
 - Add more move classifications.
+- Add custom depth configuration.
