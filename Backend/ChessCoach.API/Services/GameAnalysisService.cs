@@ -153,14 +153,6 @@ public class GameAnalysisService : IGameAnalysisService
             return _parseService.DeterminePieceType(piece);
         }
 
-        private async Task<List<MoveModel>> FindAllBlunders(PositionModel[] positions, int depth)
-        {
-            await _stockfishService.AnalyzeGame(positions, depth);
-            var moves = CalculateEvaluationChange(positions);
-            var blunders = GetBlunderList(moves);
-            return blunders;
-        }
-
         private List<MoveModel> FindCapturedPieceBlunders(List<MoveModel> blunders)
         {
             var captureBlunders = new List<MoveModel>();

@@ -175,7 +175,7 @@ export default
             console.log(response.data)
             } catch (inputError) {
                 console.error(inputError)
-                this.inputError = "Unable to analyze. Please try again later."
+                this.inputError = "Unable to analyze. Please ensure the correct file is uploaded."
             } finally {
                 this.loading = false;
             }
@@ -188,6 +188,7 @@ export default
                 "Bishop": "/public/assets/bishop.svg",
                 "Rook": "/public/assets/rook.svg",
                 "Queen": "/public/assets/queen.svg",
+                "King": "/public/assets/king.svg",
                 "Board": "/public/assets/board.svg"
             };
         return icons[piece] || "";
