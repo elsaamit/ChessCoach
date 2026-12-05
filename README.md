@@ -118,6 +118,9 @@ The application exposes REST API endpoints through its ASP.NET Core controllers.
 
 ## Future Improvements
 
-- Add board GUI.
-- Add more move classifications.
-- Add custom depth configuration.
+- Add customizable depth configuration.
+- Add pictorial board GUI.
+- Add display of board before and after best move.
+- Add hanging piece blunder analysis logic and classification.
+- Add weakened king blunder analysis logic and classification.
+- Improve style.
